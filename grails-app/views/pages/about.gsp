@@ -1,35 +1,23 @@
-<!-- grails-app/views/pages/about.gsp -->
+<meta name="layout" content="main"/>
+<title>About Authors</title>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <meta name="layout" content="main"/>
-    <title>About Our Bookstore</title>
-</head>
-<body>
+<h1 class="mb-3">About Authors</h1>
 
-<!-- grails-app/views/layouts/main.gsp -->
-...
-<div class="nav" role="navigation">
-    <ul>
-        <li><a class="home" href="${createLink(uri: '/')}">Home</a></li>
-        <li><g:link class="list" controller="book" action="index">Book List</g:link></li>
-        <!-- Add this link -->
-        <li><g:link controller="pages" action="about">About Us</g:link></li>
-    </ul>
-</div>
-...
+<p class="text-muted">Berikut daftar penulis dan jumlah buku yang mereka tulis:</p>
 
-<div id="about-us" class="content">
-    <h1>About Our Bookstore</h1>
-    <p>
-        Welcome to our digital bookstore! We're a small, independent online shop dedicated to bringing you the best reads. Our collection is managed
-        with a simple, yet powerful Grails application, showcasing the framework's ease of use and rapid development capabilities.
-    </p>
-    <p>
-        This page demonstrates how to create and link to a custom page in a Grails application. The link to this page is defined in our main navigation, and the content is rendered through a dedicated controller action.
-    </p>
-</div>
-
-</body>
-</html>
+<table class="table table-striped table-bordered">
+    <thead style="background-color: #343a40; !important; color: white !important;">
+    <tr>
+        <th>Author</th>
+        <th>Total Books</th>
+    </tr>
+    </thead>
+    <tbody>
+    <g:each in="${authors}" var="a">
+        <tr>
+            <td>${a[0]}</td>
+            <td>${a[1]}</td>
+        </tr>
+    </g:each>
+    </tbody>
+</table>

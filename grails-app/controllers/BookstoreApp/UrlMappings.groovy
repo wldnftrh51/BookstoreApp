@@ -9,7 +9,7 @@ class UrlMappings {
         }
 
 //        "/"(view:"/index")
-        "/"(controller: "book", action: "index")
+        "/"(controller: "pages", action: "about")
         "500"(view:'/error')
         "404"(view:'/notFound')
 
