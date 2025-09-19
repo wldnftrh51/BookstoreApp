@@ -8,8 +8,14 @@ class UrlMappings {
             }
         }
 
+
 //        "/"(view:"/index")
-        "/"(controller: "pages", action: "about")
+        "/"(controller: "about", action: "home")
+        "/about"(view: "index")
+        "/books"(controller: "book", action: "index")
+        "/books/search"(controller: "book", action: "search")
+        "/books/filter"(controller: "book", action: "filterByAuthor")
+//        "/"(controller: "pages", action: "about")
         "500"(view:'/error')
         "404"(view:'/notFound')
 
