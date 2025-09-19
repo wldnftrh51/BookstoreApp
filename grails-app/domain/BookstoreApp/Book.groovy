@@ -5,6 +5,7 @@ class Book {
     String title
     String author
     Date publicationDate
+    Integer pages
 
     static constraints = {
         title blank: false
