@@ -32,7 +32,10 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item">
-                    <g:link class="nav-link active" controller="pages" action="about">Home</g:link>
+                    <g:link class="nav-link active" controller="about" action="home">Home</g:link>
+                </li>
+                <li class="nav-item">
+                    <g:link class="nav-link active" controller="about" action="about">About</g:link>
                 </li>
                 <li class="nav-item">
                     <g:link class="nav-link" controller="book" action="index">Books</g:link>

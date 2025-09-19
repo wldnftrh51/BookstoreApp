@@ -3,10 +3,16 @@ package BookstoreApp
 import grails.gorm.transactions.Transactional
 
 
-class PagesController {
+class AboutController {
 
     def index() {
-        redirect(action: 'about')
+        redirect(action: 'home')
+    }
+
+    @Transactional(readOnly = true)
+    def home() {
+        def latestBooks = Book.list(sort: "id", order: "desc", max: 5)
+        render(view: '/index', model: [latestBooks: latestBooks])
     }
 
     @Transactional(readOnly = true)
@@ -19,8 +25,7 @@ class PagesController {
             }
         }
         // Hasil: [[authorName, totalBooks], ...]
-        [authors: authors]
+        render(view: 'index', model: [authors: authors])
     }
-
 
 }

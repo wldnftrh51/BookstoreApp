@@ -9,9 +9,15 @@ class BookController {
 
     static allowedMethods = [save: "POST", update: "PUT", delete: "DELETE"]
 
-    def index(Integer max) {
+    def index(Integer max, String author) {
         params.max = Math.min(max ?: 10, 100)
-        respond bookService.list(params), model:[bookCount: bookService.count()]
+        def c = Book.createCriteria()
+        def books = c.list {
+            if(author) {
+                eq('author', author)
+            }
+        }
+        respond books, model:[bookCount: books.size(), authors: Book.executeQuery('select distinct author from Book')]
     }
 
     def show(Long id) {
@@ -95,5 +101,27 @@ class BookController {
             }
             '*'{ render status: NOT_FOUND }
         }
+    }
+
+    def search(String q) {
+        def books = Book.createCriteria().list {
+            if (q) {
+                or {
+                    ilike('title', "%${q}%")
+                    ilike('author', "%${q}%")
+
+                }
+            }
+        }
+        render(view: 'index', model: [bookList: books, authors: Book.executeQuery('select distinct author from Book')])
+    }
+
+    def filterByAuthor(String author) {
+        def books = Book.createCriteria().list {
+            if(author) {
+                eq('author', author)
+            }
+        }
+        render(view: 'index', model: [bookList: books, authors: Book.executeQuery('select distinct author from Book')])
     }
 }

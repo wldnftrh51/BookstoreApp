@@ -3,7 +3,7 @@ package BookstoreApp
 import grails.testing.web.controllers.ControllerUnitTest
 import spock.lang.Specification
 
-class PagesControllerSpec extends Specification implements ControllerUnitTest<PagesController> {
+class AboutControllerSpec extends Specification implements ControllerUnitTest<AboutController> {
 
      void "test index action"() {
         when:
