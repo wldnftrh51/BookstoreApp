@@ -2,17 +2,20 @@ package BookstoreApp
 
 class Review {
 
-    Book book
-    String reviewerName
+    String reviewer
     String comment
-    Integer rating
+    Integer rating // 1..5
+    Date reviewDate = new Date()
 
-    Date dateCreated
-    Date lastUpdated
+    static belongsTo = [book: Book]
 
     static constraints = {
-        reviewerName blank: false
-        comment nullable: true
-        rating min: 1 ,max: 5
+        reviewer blank: false
+        comment nullable: true, maxSize: 1000
+        rating range: 1..5
+    }
+
+    String toString() {
+        "${reviewer} (${rating}/5)"
     }
 }

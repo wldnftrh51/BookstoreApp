@@ -1,46 +1,34 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta name="layout" content="main" />
-        <g:set var="entityName" value="${message(code: 'book.label', default: 'Book')}" />
-        <title><g:message code="default.create.label" args="[entityName]" /></title>
-    </head>
-    <body>
-    <div id="content" role="main">
-        <div class="container">
-            <section class="row">
-                <a href="#create-book" class="skip" tabindex="-1"><g:message code="default.link.skip.label" default="Skip to content&hellip;"/></a>
-                <div class="nav" role="navigation">
-                    <ul>
-%{--                        <li><a class="home" href="${createLink(uri: '/')}"><g:message code="default.home.label"/></a></li>--}%
-                        <li><g:link class="list" action="index"><g:message code="default.list.label" args="[entityName]" /></g:link></li>
-                    </ul>
-                </div>
-            </section>
-            <section class="row">
-                <div id="create-book" class="col-12 content scaffold-create" role="main">
-                    <h1><g:message code="default.create.label" args="[entityName]" /></h1>
-                    <g:if test="${flash.message}">
-                    <div class="message" role="status">${flash.message}</div>
-                    </g:if>
-                    <g:hasErrors bean="${this.book}">
-                    <ul class="errors" role="alert">
-                        <g:eachError bean="${this.book}" var="error">
-                        <li <g:if test="${error in org.springframework.validation.FieldError}">data-field-id="${error.field}"</g:if>><g:message error="${error}"/></li>
-                        </g:eachError>
-                    </ul>
-                    </g:hasErrors>
-                    <g:form resource="${this.book}" method="POST">
-                        <fieldset class="form">
-                            <f:all bean="book"/>
-                        </fieldset>
-                        <fieldset class="buttons">
-                            <g:submitButton name="create" class="save" value="${message(code: 'default.button.create.label', default: 'Create')}" />
-                        </fieldset>
-                    </g:form>
-                </div>
-            </section>
+<head>
+    <meta name="layout" content="main"/>
+    <title>Add Review</title>
+</head>
+<body>
+<div class="container mt-4">
+    <h1 class="mb-3">Add New Review</h1>
+
+    <g:form controller="review" action="save">
+        <div class="mb-3">
+            <label for="bookTitle" class="form-label">Book Title</label>
+            <g:select name="book.id" from="${Book.list()}" optionKey="id" optionValue="title" class="form-select"/>
         </div>
-    </div>
-    </body>
+        <div class="mb-3">
+            <label class="form-label">Reviewer Name</label>
+            <g:textField name="reviewerName" value="${review?.reviewerName}" class="form-control"/>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Rating (1–5)</label>
+            <g:select name="rating" from="[1,2,3,4,5]" value="${review?.rating}" class="form-select"/>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Comment</label>
+            <g:textArea name="comment" value="${review?.comment}" class="form-control"/>
+        </div>
+
+        <button type="submit" class="btn btn-success">Save</button>
+        <g:link class="btn btn-secondary" action="index">Cancel</g:link>
+    </g:form>
+</div>
+</body>
 </html>

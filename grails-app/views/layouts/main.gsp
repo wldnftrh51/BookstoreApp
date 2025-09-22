@@ -40,6 +40,9 @@
                 <li class="nav-item">
                     <g:link class="nav-link" controller="book" action="index">Books</g:link>
                 </li>
+                <li class="nav-item">
+                    <g:link class="nav-link" controller="review" action="index">Reviews</g:link>
+                </li>
             </ul>
         </div>
     </div>

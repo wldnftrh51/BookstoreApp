@@ -1,54 +1,43 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta name="layout" content="main" />
-    <g:set var="entityName" value="${message(code: 'book.label', default: 'Book')}" />
-    <title><g:message code="default.list.label" args="[entityName]" /></title>
+    <meta name="layout" content="main"/>
+    <title>Review List</title>
 </head>
 <body>
-<div id="content" role="main">
-    <div class="container">
-        <section class="row mb-3">
-            <a href="#list-book" class="skip" tabindex="-1"><g:message code="default.link.skip.label" default="Skip to content&hellip;"/></a>
-            <div class="nav" role="navigation">
-                <ul>
-                    <li><g:link class="create" action="create"><g:message code="default.new.label" args="[entityName]" /></g:link></li>
-                </ul>
-            </div>
-        </section>
+<div class="container mt-4">
+    <h1 class="mb-3">Reviews</h1>
 
-        <!-- ✅ Filter by Author -->
-        <section class="row mb-4">
-            <form action="${createLink(controller:'book', action:'index')}" method="get" class="d-flex">
-                <select name="author" class="form-select me-2" style="width:auto;">
-                    <option value="">-- All Authors --</option>
-                    <g:each in="${authors}" var="a">
-                        <option value="${a}" ${params.author == a ? 'selected' : ''}>${a}</option>
-                    </g:each>
-                </select>
-                <button type="submit" class="btn btn-secondary">Filter</button>
-            </form>
-        </section>
+    <a class="btn btn-primary mb-3" href="${createLink(controller: 'review', action: 'create')}">Add New Review</a>
 
-        <section class="row">
-            <div id="list-book" class="col-12 content scaffold-list" role="main">
-                <h1><g:message code="book.list.label"/></h1>
-                <g:if test="${flash.message}">
-                    <div class="message" role="status">${flash.message}</div>
-                </g:if>
+    <g:if test="${flash.message}">
+        <div class="alert alert-success">${flash.message}</div>
+    </g:if>
 
-            <!-- Scaffold Table -->
-                <f:table collection="${bookList}" />
-
-            <!-- Pagination -->
-                <g:if test="${bookCount > params.int('max')}">
-                    <div class="pagination">
-                        <g:paginate total="${bookCount ?: 0}" />
-                    </div>
-                </g:if>
-            </div>
-        </section>
-    </div>
-</div>
-</body>
-</html>
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+        <tr>
+            <th>Book Title</th>
+            <th>Reviewer</th>
+            <th>Rating</th>
+            <th>Comment</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <g:each in="${reviewList}" var="review">
+            <tr>
+                <td>${review.book?.title}</td>
+                <td>${review.reviewerName}</td>
+                <td>${review.rating}</td>
+                <td>${review.comment}</td>
+                <td>
+                    <g:link class="btn btn-sm btn-info" action="show" id="${review.id}">View</g:link>
+                    <g:link class="btn btn-sm btn-warning" action="edit" id="${review.id}">Edit</g:link>
+                    <g:form action="delete" method="POST" style="display:inline">
+                        <g:hiddenField name="id" value="${review.id}" />
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                    </g:form>
+                </td>
+            </tr>
+        </g:each>

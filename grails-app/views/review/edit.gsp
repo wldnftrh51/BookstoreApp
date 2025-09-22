@@ -1,48 +1,28 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta name="layout" content="main" />
-        <g:set var="entityName" value="${message(code: 'book.label', default: 'Book')}" />
-        <title><g:message code="default.edit.label" args="[entityName]" /></title>
-    </head>
-    <body>
-    <div id="content" role="main">
-        <div class="container">
-            <section class="row">
-                <a href="#edit-book" class="skip" tabindex="-1"><g:message code="default.link.skip.label" default="Skip to content&hellip;"/></a>
-                <div class="nav" role="navigation">
-                    <ul>
-%{--                        <li><a class="home" href="${createLink(uri: '/')}"><g:message code="default.home.label"/></a></li>--}%
-                        <li><g:link class="list" action="index"><g:message code="default.list.label" args="[entityName]" /></g:link></li>
-                        <li><g:link class="create" action="create"><g:message code="default.new.label" args="[entityName]" /></g:link></li>
-                    </ul>
-                </div>
-            </section>
-            <section class="row">
-                <div id="edit-book" class="col-12 content scaffold-edit" role="main">
-                    <h1><g:message code="default.edit.label" args="[entityName]" /></h1>
-                    <g:if test="${flash.message}">
-                    <div class="message" role="status">${flash.message}</div>
-                    </g:if>
-                    <g:hasErrors bean="${this.book}">
-                    <ul class="errors" role="alert">
-                        <g:eachError bean="${this.book}" var="error">
-                        <li <g:if test="${error in org.springframework.validation.FieldError}">data-field-id="${error.field}"</g:if>><g:message error="${error}"/></li>
-                        </g:eachError>
-                    </ul>
-                    </g:hasErrors>
-                    <g:form resource="${this.book}" method="PUT">
-                        <g:hiddenField name="version" value="${this.book?.version}" />
-                        <fieldset class="form">
-                            <f:all bean="book"/>
-                        </fieldset>
-                        <fieldset class="buttons">
-                            <input class="save" type="submit" value="${message(code: 'default.button.update.label', default: 'Update')}" />
-                        </fieldset>
-                    </g:form>
-                </div>
-            </section>
-        </div>
-    </div>
-    </body>
+<head>
+    <meta name="layout" content="main"/>
+    <title>Review Details</title>
+</head>
+<body>
+<div class="container mt-4">
+    <h1 class="mb-3">Review Details</h1>
+
+    <dl class="row">
+        <dt class="col-sm-3">Book</dt>
+        <dd class="col-sm-9">${review.book?.title}</dd>
+
+        <dt class="col-sm-3">Reviewer</dt>
+        <dd class="col-sm-9">${review.reviewerName}</dd>
+
+        <dt class="col-sm-3">Rating</dt>
+        <dd class="col-sm-9">${review.rating}</dd>
+
+        <dt class="col-sm-3">Comment</dt>
+        <dd class="col-sm-9">${review.comment}</dd>
+    </dl>
+
+    <g:link class="btn btn-secondary" action="index">Back to List</g:link>
+</div>
+</body>
 </html>
